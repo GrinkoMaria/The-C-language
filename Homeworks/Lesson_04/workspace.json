@@ -1,0 +1,601 @@
+{
+  "workType": "homework",
+  "releaseId": "QIQC4K",
+  "student": "Гринько Мария",
+  "group": "9/2-РПО-25/3",
+  "version": "Mark 2.03 · 1.0 · QIQC4K",
+  "startedAt": "2026-12-03T20:02:59.4674356+03:00",
+  "updatedAt": "2026-12-03T20:22:08.1312146+03:00",
+  "tasks": {
+    "1.1": {
+      "code": "#include \u003ciostream\u003e\nint main() {\n    int n{}, extra{};\n    if (!(std::cin \u003e\u003e n \u003e\u003e extra) || n\u003c1 || n\u003e20 || extra\u003c0 || extra\u003e20) {\n        std::cout \u003c\u003c \"Invalid\\n\"; return 0;\n    }\n    int* data=new int[n]{};\n    for(int i=0;i\u003cn;++i) {\n        if(!(std::cin\u003e\u003edata[i])) {\n                       delete[] data;\n           data=nullptr;\n            std::cout\u003c\u003c\"Invalid\\n\"; return 0;\n        }\n    }\n    int* fresh=new int[n+extra]{};\n       for(int i=0;i\u003cn;++i) {\n       fresh[i]=data[i];\n   }\n   \n       delete[] data;\n   data=nullptr;\n   \n    data=fresh;\n    fresh=nullptr;\n    for(int i=n;i\u003cn+extra;++i) {\n        if(!(std::cin\u003e\u003edata[i])) {\n                       delete[] data;\n            data=nullptr;\n            std::cout\u003c\u003c\"Invalid\\n\"; return 0;\n        }\n    }\n    for(int i=0;i\u003cn+extra;++i) {\n        if(i) std::cout\u003c\u003c' ';\n        std::cout\u003c\u003cdata[i];\n    }\n    std::cout\u003c\u003c'\\n';\n       delete[] data;\n   data=nullptr;\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "9d5cc154674b4b3cde68184d484b5b1fe78607f229b4becb3bb67f9fa534a952",
+        "compiler": "msvc",
+        "standard": "c++20",
+        "compilation": "student.cpp",
+        "cases": [
+          {
+            "name": "Рост",
+            "input": "3 2\n5 6 7 8 9\n",
+            "expected": "5 6 7 8 9\n",
+            "actual": "5 6 7 8 9\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 84,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Без новых элементов",
+            "input": "2 0\n4 -1\n",
+            "expected": "4 -1\n",
+            "actual": "4 -1\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 36,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Минимум",
+            "input": "1 1\n0 3\n",
+            "expected": "0 3\n",
+            "actual": "0 3\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 37,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Неверный размер",
+            "input": "0 2\n",
+            "expected": "Invalid\n",
+            "actual": "Invalid\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 36,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Не хватает старых данных",
+            "input": "3 1\n1 2\n",
+            "expected": "Invalid\n",
+            "actual": "Invalid\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 36,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Не хватает новых данных",
+            "input": "2 2\n1 2 3\n",
+            "expected": "Invalid\n",
+            "actual": "Invalid\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 36,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 1117,
+        "checkedAt": "2026-12-03T20:04:34.5240561+03:00"
+      },
+      "updatedAt": "2026-12-03T20:04:35.6442217+03:00"
+    },
+    "1.2": {
+      "code": "#include \u003ciostream\u003e\n#include \u003cvector\u003e\nint main(){\n    int n{},m{},value{};\n    std::cin\u003e\u003en\u003e\u003em\u003e\u003evalue;\n    std::vector\u003cint\u003e v(n,2);\n    \n        v.reserve(30);\n    std::cout\u003c\u003cv.size()\u003c\u003c' '\u003c\u003c(v.capacity()\u003e=30 ? 1 : 0)\u003c\u003c'\\n';\n    \n        v.resize(m,value);\n    for(int i=0;i\u003cv.size();++i){\n        if(i) std::cout\u003c\u003c' ';\n        std::cout\u003c\u003cv[i];\n    }\n    std::cout\u003c\u003c'\\n';\n    return 0;\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "7350b5b8e76df2c119f795e12b927ffbb97b9dc00b6484e70e33c70ffd8ac077",
+        "compiler": "msvc",
+        "standard": "c++20",
+        "compilation": "student.cpp",
+        "cases": [
+          {
+            "name": "Рост",
+            "input": "2 5 7\n",
+            "expected": "2 1\n2 2 7 7 7\n",
+            "actual": "2 1\r\n2 2 7 7 7\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 90,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Сокращение",
+            "input": "5 2 8\n",
+            "expected": "5 1\n2 2\n",
+            "actual": "5 1\r\n2 2\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 38,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Пустой",
+            "input": "0 0 3\n",
+            "expected": "0 1\n\n",
+            "actual": "0 1\r\n\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 38,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Из пустого",
+            "input": "0 3 -2\n",
+            "expected": "0 1\n-2 -2 -2\n",
+            "actual": "0 1\r\n-2 -2 -2\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 37,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Удалить всё",
+            "input": "4 0 5\n",
+            "expected": "4 1\n\n",
+            "actual": "4 1\r\n\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 37,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 1131,
+        "checkedAt": "2026-12-03T20:06:37.6374782+03:00"
+      },
+      "updatedAt": "2026-12-03T20:06:38.7718982+03:00"
+    },
+    "2.1": {
+      "code": "#include \u003ciostream\u003e\n#include \u003cvector\u003e\nvoid show(const std::vector\u003cint\u003e\u0026 v){\n    if(v.empty()){std::cout\u003c\u003c\"Empty\\n\";return;}\n    for(std::size_t i=0;i\u003cv.size();++i){if(i)std::cout\u003c\u003c' ';std::cout\u003c\u003cv[i];}\n    std::cout\u003c\u003c'\\n';\n}\nint main(){\n    int n{}; std::cin\u003e\u003en;\n    std::vector\u003cint\u003e v;\n    for(int i=0;i\u003cn;++i){int x{};std::cin\u003e\u003ex;v.push_back(x);}\n    int q{};std::cin\u003e\u003eq;\n    for(int i=0;i\u003cq;++i){\n        int cmd{};std::cin\u003e\u003ecmd;\n               if(cmd==1){\n           int x{};\n           std::cin\u003e\u003ex;\n           v.push_back(x);\n       }\n       else if(cmd==2){\n           if(!v.empty()){\n               v.pop_back();\n           }\n           else{\n               std::cout\u003c\u003c\"Empty\\n\";\n           }\n       }\n       else if(cmd==3){\n           int p{},x{};\n           std::cin\u003e\u003ep\u003e\u003ex;\n           if(p\u003e=1 \u0026\u0026 p\u003c=v.size()){\n               v[p-1]=x;\n           }\n           else{\n               std::cout\u003c\u003c\"Invalid position\\n\";\n           }\n       }\n       else if(cmd==4){\n           int x{};\n           std::cin\u003e\u003ex;\n           std::size_t oldSize=v.size();\n           std::erase(v,x);\n           std::cout\u003c\u003c\"Removed: \"\u003c\u003coldSize-v.size()\u003c\u003c'\\n';\n       }\n    }\n    show(v);\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "4d069998e3248b1ebd75bb90d419a897317a402b924af2321cf65c5283a9d075",
+        "compiler": "msvc",
+        "standard": "c++20",
+        "compilation": "student.cpp",
+        "cases": [
+          {
+            "name": "Все команды",
+            "input": "3 10 20 10\n4\n1 30\n3 2 25\n4 10\n2\n",
+            "expected": "Removed: 2\n25\n",
+            "actual": "Removed: 2\r\n25\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 86,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Пустая очередь",
+            "input": "0\n2\n2\n3 1 4\n",
+            "expected": "Empty\nInvalid position\nEmpty\n",
+            "actual": "Empty\r\nInvalid position\r\nEmpty\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 36,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Не найдено",
+            "input": "2 4 5\n1\n4 8\n",
+            "expected": "Removed: 0\n4 5\n",
+            "actual": "Removed: 0\r\n4 5\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 37,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Отрицательная позиция",
+            "input": "1 8\n1\n3 -1 5\n",
+            "expected": "Invalid position\n8\n",
+            "actual": "Invalid position\r\n8\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 36,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Дубли",
+            "input": "3 7 7 7\n1\n4 7\n",
+            "expected": "Removed: 3\nEmpty\n",
+            "actual": "Removed: 3\r\nEmpty\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 37,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Добавление",
+            "input": "0\n2\n1 9\n1 3\n",
+            "expected": "9 3\n",
+            "actual": "9 3\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 36,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 1169,
+        "checkedAt": "2026-12-03T20:10:35.3956422+03:00"
+      },
+      "updatedAt": "2026-12-03T20:10:36.568034+03:00"
+    },
+    "2.2": {
+      "code": "#include \u003ciostream\u003e\n#include \u003cvector\u003e\nvoid show(const std::vector\u003cint\u003e\u0026 v){\n    if(v.empty()){std::cout\u003c\u003c\"Empty\\n\";return;}\n    for(std::size_t i=0;i\u003cv.size();++i){if(i)std::cout\u003c\u003c' ';std::cout\u003c\u003cv[i];}\n    std::cout\u003c\u003c'\\n';\n}\nint main(){\n    int n{};std::cin\u003e\u003en;\n    std::vector\u003cint\u003e active;\n    for(int i=0;i\u003cn;++i){int x{};std::cin\u003e\u003ex;active.push_back(x);}\n    int value{},k{};std::cin\u003e\u003evalue\u003e\u003ek;\n       std::vector\u003cint\u003e backup=active;\n   active.emplace_back(value);\n   show(backup);\n   active.swap(backup);\n   show(active);\n   backup.assign(k,value);\n   show(backup);\n   std::cout\u003c\u003c(active==backup ? 1 : 0)\u003c\u003c'\\n';\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "7b10f6ef445207af60aea92f87ba020e3ff7993e3ef593be300fc91c0db998f5",
+        "compiler": "msvc",
+        "standard": "c++20",
+        "compilation": "student.cpp",
+        "cases": [
+          {
+            "name": "Обычный",
+            "input": "3 1 2 3\n9 2\n",
+            "expected": "1 2 3\n1 2 3\n9 9\n0\n",
+            "actual": "1 2 3\r\n1 2 3\r\n9 9\r\n0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 93,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Равенство",
+            "input": "2 4 4\n4 2\n",
+            "expected": "4 4\n4 4\n4 4\n1\n",
+            "actual": "4 4\r\n4 4\r\n4 4\r\n1\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 36,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Пустой",
+            "input": "0\n5 0\n",
+            "expected": "Empty\nEmpty\nEmpty\n1\n",
+            "actual": "Empty\r\nEmpty\r\nEmpty\r\n1\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 36,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Новая копия пустого",
+            "input": "0\n-2 2\n",
+            "expected": "Empty\nEmpty\n-2 -2\n0\n",
+            "actual": "Empty\r\nEmpty\r\n-2 -2\r\n0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 36,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Очистка",
+            "input": "1 6\n8 0\n",
+            "expected": "6\n6\nEmpty\n0\n",
+            "actual": "6\r\n6\r\nEmpty\r\n0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 37,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 1150,
+        "checkedAt": "2026-12-03T20:11:42.6311122+03:00"
+      },
+      "updatedAt": "2026-12-03T20:11:43.7838912+03:00"
+    },
+    "3.1": {
+      "code": "#include \u003ciostream\u003e\n#include \u003cvector\u003e\nint main(){\n    int n{},delta{};std::cin\u003e\u003en\u003e\u003edelta;\n    std::vector\u003cint\u003e v;\n    for(int i=0;i\u003cn;++i){int x{};std::cin\u003e\u003ex;v.push_back(x);}\n    \n    for(std::vector\u003cint\u003e::iterator it=v.begin();it!=v.end();++it){\n        *it+=delta;\n    }\n\n    for(std::vector\u003cint\u003e::const_iterator it=v.cbegin();it!=v.cend();++it){\n        if(it!=v.cbegin()) std::cout\u003c\u003c' ';\n        std::cout\u003c\u003c*it;\n    }\n    std::cout\u003c\u003c'\\n';\n\n    for(std::vector\u003cint\u003e::reverse_iterator it=v.rbegin();it!=v.rend();++it){\n        if(it!=v.rbegin()) std::cout\u003c\u003c' ';\n        std::cout\u003c\u003c*it;\n    }\n    std::cout\u003c\u003c'\\n';\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "65939a530bad51c6021c13580ab2861deee71baaaf1479407781a8845ef8e4b2",
+        "compiler": "msvc",
+        "standard": "c++20",
+        "compilation": "student.cpp",
+        "cases": [
+          {
+            "name": "Прямой и обратный",
+            "input": "4 2\n1 4 7 9\n",
+            "expected": "3 6 9 11\n11 9 6 3\n",
+            "actual": "3 6 9 11\r\n11 9 6 3\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 86,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Пустой",
+            "input": "0 5\n",
+            "expected": "\n\n",
+            "actual": "\r\n\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 37,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Один",
+            "input": "1 -3\n10\n",
+            "expected": "7\n7\n",
+            "actual": "7\r\n7\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 36,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Нулевая поправка",
+            "input": "3 0\n-2 0 4\n",
+            "expected": "-2 0 4\n4 0 -2\n",
+            "actual": "-2 0 4\r\n4 0 -2\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 36,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Отрицательная",
+            "input": "3 -4\n2 3 4\n",
+            "expected": "-2 -1 0\n0 -1 -2\n",
+            "actual": "-2 -1 0\r\n0 -1 -2\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 37,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 1126,
+        "checkedAt": "2026-12-03T20:12:48.9220196+03:00"
+      },
+      "updatedAt": "2026-12-03T20:12:50.050544+03:00"
+    },
+    "3.2": {
+      "code": "#include \u003ciostream\u003e\n#include \u003cvector\u003e\nvoid show(const std::vector\u003cint\u003e\u0026 v){\n    if(v.empty()){std::cout\u003c\u003c\"Empty\\n\";return;}\n    for(std::size_t i=0;i\u003cv.size();++i){if(i)std::cout\u003c\u003c' ';std::cout\u003c\u003cv[i];}\n    std::cout\u003c\u003c'\\n';\n}\nint main(){\n    int n{};std::cin\u003e\u003en;\n    std::vector\u003cint\u003e v;\n    for(int i=0;i\u003cn;++i){int x{};std::cin\u003e\u003ex;v.push_back(x);}\n    int p{},x{},q{};std::cin\u003e\u003ep\u003e\u003ex\u003e\u003eq;\n    \n    if(p\u003e=1 \u0026\u0026 p\u003c=static_cast\u003cint\u003e(v.size())+1){\n        v.insert(v.begin()+(p-1),x);\n    }\n    else{\n        std::cout\u003c\u003c\"Invalid position\\n\";\n    }\n    show(v);\n\n    if(q\u003e=1 \u0026\u0026 q\u003c=static_cast\u003cint\u003e(v.size())){\n        v.erase(v.begin()+(q-1));\n    }\n    else{\n        std::cout\u003c\u003c\"Invalid position\\n\";\n    }\n    show(v);\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "e6637a4a8a16dc4a9f66fbcb049780fa3c8636f87f7292661f599b5cbc8f9c0c",
+        "compiler": "msvc",
+        "standard": "c++20",
+        "compilation": "student.cpp",
+        "cases": [
+          {
+            "name": "Середина",
+            "input": "3 10 20 30\n2 15 3\n",
+            "expected": "10 15 20 30\n10 15 30\n",
+            "actual": "10 15 20 30\r\n10 15 30\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 85,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "В конец",
+            "input": "2 1 2\n3 9 1\n",
+            "expected": "1 2 9\n2 9\n",
+            "actual": "1 2 9\r\n2 9\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 36,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "В начало пустого",
+            "input": "0\n1 8 1\n",
+            "expected": "8\nEmpty\n",
+            "actual": "8\r\nEmpty\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 36,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Обе ошибки",
+            "input": "2 3 4\n0 5 3\n",
+            "expected": "Invalid position\n3 4\nInvalid position\n3 4\n",
+            "actual": "Invalid position\r\n3 4\r\nInvalid position\r\n3 4\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 37,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Удаление после ошибки вставки",
+            "input": "2 5 6\n9 8 2\n",
+            "expected": "Invalid position\n5 6\n5\n",
+            "actual": "Invalid position\r\n5 6\r\n5\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 36,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Неверное удаление",
+            "input": "1 2\n1 3 -1\n",
+            "expected": "3 2\nInvalid position\n3 2\n",
+            "actual": "3 2\r\nInvalid position\r\n3 2\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 36,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 1153,
+        "checkedAt": "2026-12-03T20:14:21.8024106+03:00"
+      },
+      "updatedAt": "2026-12-03T20:14:22.9591649+03:00"
+    },
+    "4.1": {
+      "code": "#include \u003ciostream\u003e\n#include \u003cmap\u003e\n#include \u003cstring\u003e\nint main(){\n    int n{};std::cin\u003e\u003en;\n    std::map\u003cstd::string,int\u003e stock;\n    for(int i=0;i\u003cn;++i){\n        std::string name;int qty{};std::cin\u003e\u003ename\u003e\u003eqty;\n                stock[name]=qty;\n    }\n    int q{};std::cin\u003e\u003eq;\n    for(int i=0;i\u003cq;++i){\n        int cmd{};std::string key;std::cin\u003e\u003ecmd\u003e\u003ekey;\n        \n                if(cmd==1){\n            int qty{};\n            std::cin\u003e\u003eqty;\n            stock[key]=qty;\n        }\n        else if(cmd==2){\n            std::map\u003cstd::string,int\u003e::iterator it=stock.find(key);\n            if(it!=stock.end()){\n                std::cout\u003c\u003c\"Quantity: \"\u003c\u003c(*it).second\u003c\u003c'\\n';\n            }\n            else{\n                std::cout\u003c\u003c\"Not found\\n\";\n            }\n        }\n        else if(cmd==3){\n            std::cout\u003c\u003c\"Removed: \"\u003c\u003cstock.erase(key)\u003c\u003c'\\n';\n        }\n    }\n        std::cout\u003c\u003c\"Size: \"\u003c\u003cstock.size()\u003c\u003c'\\n';\n    for(std::map\u003cstd::string,int\u003e::const_iterator it=stock.cbegin();it!=stock.cend();++it){\n        std::cout\u003c\u003c(*it).first\u003c\u003c' '\u003c\u003c(*it).second\u003c\u003c'\\n';\n    }\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "e2e438663017fa8936b2d509db7159aa8bad44cf9dfb82898b78776eaa7cd369",
+        "compiler": "msvc",
+        "standard": "c++20",
+        "compilation": "student.cpp",
+        "cases": [
+          {
+            "name": "Полный сценарий",
+            "input": "2 fish 4 meat 8\n5\n2 fish\n1 berries 3\n1 fish 6\n3 meat\n2 water\n",
+            "expected": "Quantity: 4\nRemoved: 1\nNot found\nSize: 2\nberries 3\nfish 6\n",
+            "actual": "Quantity: 4\r\nRemoved: 1\r\nNot found\r\nSize: 2\r\nberries 3\r\nfish 6\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 105,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Пустой и отсутствующий",
+            "input": "0\n2\n2 milk\n3 milk\n",
+            "expected": "Not found\nRemoved: 0\nSize: 0\n",
+            "actual": "Not found\r\nRemoved: 0\r\nSize: 0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 43,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Повторный ключ",
+            "input": "3 fish 1 fish 7 meat 2\n1\n2 fish\n",
+            "expected": "Quantity: 7\nSize: 2\nfish 7\nmeat 2\n",
+            "actual": "Quantity: 7\r\nSize: 2\r\nfish 7\r\nmeat 2\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 42,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Порядок",
+            "input": "3 z 1 a 2 b 3\n0\n",
+            "expected": "Size: 3\na 2\nb 3\nz 1\n",
+            "actual": "Size: 3\r\na 2\r\nb 3\r\nz 1\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 44,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Нулевой запас",
+            "input": "0\n2\n1 tea 0\n2 tea\n",
+            "expected": "Quantity: 0\nSize: 1\ntea 0\n",
+            "actual": "Quantity: 0\r\nSize: 1\r\ntea 0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 43,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Двойное удаление",
+            "input": "1 x 5\n2\n3 x\n3 x\n",
+            "expected": "Removed: 1\nRemoved: 0\nSize: 0\n",
+            "actual": "Removed: 1\r\nRemoved: 0\r\nSize: 0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 40,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 1327,
+        "checkedAt": "2026-12-03T20:20:11.17908+03:00"
+      },
+      "updatedAt": "2026-12-03T20:20:12.510333+03:00"
+    },
+    "4.2": {
+      "code": "// A\nint* p = new int[3]{1,2,3};\ndelete p;\n// B\nstd::vector\u003cint\u003e v;\nv.reserve(5);\n// v[0] = 9;\n// C\nstd::vector\u003cint\u003e w{4,5};\nauto it=w.begin();\nw.reserve(w.capacity()+1);\n// std::cout \u003c\u003c *it;\n// D\nstd::map\u003cstd::string,int\u003e m{{\"tea\",5}};\nint count=m[\"milk\"];\n",
+      "answers": [
+        "Для массива нужно использовать delete[] p, а не delete p. После освобождения памяти присвоить p = nullptr.",
+        "После reserve(5) размер size() равен 0, а вместимость capacity() не меньше 5. Добавить первый элемент можно через v.push_back(9).",
+        "После успешного reserve старые итераторы могут стать недействительными, поэтому разыменовывать it нельзя. Нужно получить новый итератор: it = w.begin().",
+        "После m[\"milk\"] размер словаря равен 2, потому что отсутствующий ключ добавляется со значением 0. Чтобы проверить наличие без изменения размера, использовать m.find(\"milk\") != m.end()."
+      ],
+      "updatedAt": "2026-12-03T20:22:08.1312146+03:00"
+    }
+  }
+}
